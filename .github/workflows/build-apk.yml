@@ -24,6 +24,16 @@ jobs:
           sudo apt-get install -y unzip
           unzip -q Abdaoui-POS-rebranded-source.zip -d source
           test -f source/mobile-pos-billing-app-Android/pubspec.yaml
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("source/mobile-pos-billing-app-Android/android/build.gradle.kts")
+          s = p.read_text()
+          block = 'subprojects {\n    project.evaluationDependsOn(":app")\n}\n'
+          if block not in s:
+              raise SystemExit("Expected Gradle evaluation block was not found; stopping safely.")
+          p.write_text(s.replace(block, "", 1))
+          print("Removed eager :app evaluation from root Gradle script.")
+          PY
           echo '--- android/build.gradle.kts ---'
           sed -n '1,100p' source/mobile-pos-billing-app-Android/android/build.gradle.kts
           echo '--- android/app/build.gradle.kts ---'
