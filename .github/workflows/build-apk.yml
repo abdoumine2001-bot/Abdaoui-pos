@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'Abdaoui-POS-rebranded-source.zip'
+      - 'Abdaoui-POS-modified-source.zip'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y unzip
-          unzip -q Abdaoui-POS-rebranded-source.zip -d source
+          unzip -q Abdaoui-POS-modified-source.zip -d source
           test -f source/mobile-pos-billing-app-Android/pubspec.yaml
           python3 - <<'PY'
           from pathlib import Path
