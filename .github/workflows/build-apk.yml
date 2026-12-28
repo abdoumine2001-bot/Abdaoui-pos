@@ -71,6 +71,27 @@ jobs:
           echo '--- Branding, currency, scan-to-pay and checkout references ---'
           grep -RniE 'Dinesh|INR|₹|Rs\.?|Indian|scan.?to.?pay|scan to pay|Review Order|review order|checkout|payment|customer|debt|credit' source/mobile-pos-billing-app-Android/lib --include='*.dart' | head -n 500 || true
 
+      - name: Dump implementation files for safe patching
+        run: |
+          for f in \
+            lib/features/billing/presentation/pages/checkout_page.dart \
+            lib/features/billing/presentation/pages/home_page.dart \
+            lib/features/billing/presentation/bloc/billing_bloc.dart \
+            lib/features/billing/presentation/bloc/billing_event.dart \
+            lib/features/billing/presentation/bloc/billing_state.dart \
+            lib/features/billing/domain/entities/cart_item.dart \
+            lib/core/data/hive_database.dart \
+            lib/config/routes/app_routes.dart \
+            lib/features/shop/data/repositories/shop_repository_impl.dart \
+            lib/features/shop/presentation/pages/shop_details_page.dart \
+            lib/features/product/presentation/pages/add_product_page.dart \
+            lib/features/product/presentation/pages/edit_product_page.dart \
+            lib/features/product/presentation/pages/product_list_page.dart \
+            lib/main.dart; do
+            echo "===== $f ====="
+            cat "source/mobile-pos-billing-app-Android/$f"
+          done
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
