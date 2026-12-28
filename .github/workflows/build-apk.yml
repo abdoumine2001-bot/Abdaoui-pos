@@ -34,6 +34,12 @@ jobs:
           p.write_text(s.replace(block, "", 1))
           print("Removed eager :app evaluation from root Gradle script.")
           PY
+          echo '--- android/settings.gradle.kts ---'
+          sed -n '1,160p' source/mobile-pos-billing-app-Android/android/settings.gradle.kts
+          echo '--- gradle-wrapper.properties ---'
+          cat source/mobile-pos-billing-app-Android/android/gradle/wrapper/gradle-wrapper.properties
+          echo '--- pubspec SDK constraints ---'
+          sed -n '1,90p' source/mobile-pos-billing-app-Android/pubspec.yaml
           echo '--- android/build.gradle.kts ---'
           sed -n '1,100p' source/mobile-pos-billing-app-Android/android/build.gradle.kts
           echo '--- android/app/build.gradle.kts ---'
