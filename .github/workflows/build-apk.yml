@@ -1,0 +1,54 @@
+name: Build Abdaoui POS APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Abdaoui-POS-rebranded-source.zip'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract Flutter source
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          unzip -q Abdaoui-POS-rebranded-source.zip -d source
+          test -f source/mobile-pos-billing-app-Android/pubspec.yaml
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: source/mobile-pos-billing-app-Android
+        run: flutter pub get
+
+      - name: Build release APK
+        working-directory: source/mobile-pos-billing-app-Android
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: abdaoui-pos-release-apk
+          path: source/mobile-pos-billing-app-Android/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
