@@ -26,6 +26,26 @@ jobs:
           test -f source/mobile-pos-billing-app-Android/pubspec.yaml
           python3 - <<'PY'
           from pathlib import Path
+          import re
+          root = Path("source/mobile-pos-billing-app-Android/android/app/src/main/res")
+          launch = root / "drawable-v21/launch_background.xml"
+          xml = launch.read_text()
+          fixed, count = re.subn(r'android:drawable="#([0-9A-Fa-f]{6})"', 'android:drawable="@color/launch_background"', xml)
+          if count != 1:
+              raise SystemExit(f"Expected one hex drawable reference in {launch}, found {count}")
+          launch.write_text(fixed)
+          values = root / "values"
+          values.mkdir(parents=True, exist_ok=True)
+          (values / "launch_background_color.xml").write_text(
+              '<?xml version="1.0" encoding="utf-8"?>\\n'
+              '<resources>\\n'
+              '    <color name="launch_background">#142D24</color>\\n'
+              '</resources>\\n'
+          )
+          print("Fixed launch screen background color resource.")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
           p = Path("source/mobile-pos-billing-app-Android/android/build.gradle.kts")
           s = p.read_text()
           block = 'subprojects {\n    project.evaluationDependsOn(":app")\n}\n'
