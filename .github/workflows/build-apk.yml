@@ -36,12 +36,11 @@ jobs:
           launch.write_text(fixed)
           values = root / "values"
           values.mkdir(parents=True, exist_ok=True)
-          (values / "launch_background_color.xml").write_text(
-              '<?xml version="1.0" encoding="utf-8"?>\\n'
-              '<resources>\\n'
-              '    <color name="launch_background">#142D24</color>\\n'
-              '</resources>\\n'
-          )
+          (values / "launch_background_color.xml").write_text("""<?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="launch_background">#142D24</color>
+          </resources>
+          """)
           print("Fixed launch screen background color resource.")
           PY
           python3 - <<'PY'
